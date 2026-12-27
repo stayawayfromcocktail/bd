@@ -11,6 +11,10 @@ news: d, h, src, url      road: st(closed|open), nm, pt, note, src, url      bus
 alts: [full new list] of alternative routes shown while buses are stopped: nm, kind, boat?(1), for:[district names], line:[[lon,lat]..] (reported in use),
       line2?:[[lon,lat]..] (no clear report), stops:[[name,lon,lat]..], note, src, url, at(YYYY-MM-DDTHH:MM, or only YYYY-MM-DD when the time is unknown).
       Keep a route only while a news report says it is in use; refresh "at"/note/src/url from a newer report, drop it if reported blocked.
+
+Scope: only political unrest (cocktails, arson, shootings, clashes, blockades, processions tied to it). The site owner does not want
+private disputes (land, family, business, village feuds) or ordinary crime and road accidents: do not add them.
+The owner removed the 27 Dec Jamalganj, Sunamganj land clash; do not add it again.
 """
 import json, math, os, sys
 from datetime import datetime, timedelta, timezone
@@ -34,6 +38,7 @@ if sys.argv[1:] == ['show']:
     for r in sorted(D['rows'], key=lambda r: r['d'], reverse=True):
         if r['d'] >= day(3):
             print(r['d'], r.get('ty') or 'cocktail', '|', r['pl'], '| n', r['n'], r.get('nt', ''), '|', r.get('t') or r.get('tb') or '', '| dead', r.get('dead', 0), 'inj', r.get('inj', 0), '|', r['src'])
+    print('SCOPE: only political unrest. No land/family/village disputes, ordinary crime or accidents (owner removed the 27 Dec Sunamganj land clash; do not re-add).')
     print('ROADS'); [print(' ', r['st'], r['nm'], '|', r['note'], '|', r['src']) for r in N['roads']]
     print('BUSES'); [print(' ', b['k'], '(all)' if b.get('all') else '', '|', b['note'], '|', b['src']) for b in N['buses']]
     print('ALTS'); [print(' ', a['nm'], '| report', a['at'], '|', a['note'], '|', a['src']) for a in N.get('alts', [])]
@@ -51,6 +56,7 @@ for r in new.get('rows', []):
     miss = [k for k in ('d', 's', 'pl', 'en', 'lat', 'lon', 'n', 'note', 'src', 'url') if k not in r]
     if miss: err.append(f'missing {miss}: {r.get("pl")}'); continue
     url_ok(r)
+    if 'জামালগঞ্জ' in r['pl'] or ('সুনামগঞ্জ' in r['pl'] and r['d'] == '2026-12-27' and 'জমি' in r['note']): err.append(f'removed by the site owner (land dispute): {r["pl"]}'); continue
     if r['s'] not in ('dhaka', 'dist') or r.get('ty', 'bus') not in ('bus', 'clash', 'gun', 'torch'): err.append(f'bad s or ty: {r["pl"]}')
     if not (day(10) <= r['d'] <= day(0)): err.append(f'date outside the last 10 days: {r["pl"]} {r["d"]}')
     if not (20.5 < r['lat'] < 26.7 and 88 < r['lon'] < 92.7): err.append(f'place outside Bangladesh: {r["pl"]}')
