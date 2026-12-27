@@ -982,7 +982,7 @@ function hDraw(){
   if(road)hClosed.forEach((c,i)=>{if(!c.line)return;const d='M'+c.line.map(q=>P(q).join(',')).join('L');g+=`<path class="rc" d="${d}"/><path class="rl" d="${d}"/><path class="rh" d="${d}" data-hr="${i}"><title>${esc(c.r.nm)}: বন্ধ</title></path>`});
   const I0=P([88,21]),I1=P([89,22]),used=[],hit=b=>used.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
   const label=(txt,x,y,r,fs,own)=>{const w=[...txt.normalize('NFC')].length*fs*.27+4*u,h=fs*.62;
-    for(const[cx,cy]of[[x,y+r+h],[x,y-r-h],[x+r*.8,y+r+h],[x-r*.8,y+r+h],[x+r*.8,y-r-h],[x-r*.8,y-r-h],[x+r+w+u,y],[x-r-w-u,y]]){const b=[cx-w,cy-h,cx+w,cy+h];
+    for(const[cx,cy]of !r?[[x,y],[x,y+h],[x,y-h]]:[[x,y+r+h],[x,y-r-h],[x+r*.8,y+r+h],[x-r*.8,y+r+h],[x+r*.8,y-r-h],[x-r*.8,y-r-h],[x+r+w+u,y],[x-r-w-u,y]]){const b=[cx-w,cy-h,cx+w,cy+h];
       if(b[0]<vb[0]||b[2]>vb[0]+vb[2]||hit(b)||(own&&cy===y&&GEO.dist.some(d=>d!==own&&d.p.some(p=>inPoly((cx-I0[0])/(I1[0]-I0[0])+88,(cy-I0[1])/(I1[1]-I0[1])+21,p)))))continue;used.push(b);return`<text class="n" x="${f(cx)}" y="${f(cy+fs*.34)}" font-size="${f(fs)}" stroke-width="${f(3.2*u)}">${esc(txt)}</text>`}return''};
   if(!z){
     const B=GEO.dist.filter(a=>tot.has(a.k)).map(a=>({a,t:tot.get(a.k)})).sort((x,y)=>y.t.n-x.t.n),sm=cw<460;
@@ -990,8 +990,8 @@ function hDraw(){
     for(let i=0;i<40;i++)B.forEach((p,i1)=>B.forEach((q,i2)=>{if(i2<=i1)return;let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,m=p.r+q.r+2*u-d;if(m>0){dx/=d;dy/=d;p.x-=dx*m/2;p.y-=dy*m/2;q.x+=dx*m/2;q.y+=dy*m/2}}));
     B.forEach(o=>used.push([o.x-o.r,o.y-o.r,o.x+o.r,o.y+o.r]));
     let L='';B.forEach(o=>{g+=`<g class="bb${o.t.n?'':' t'}" data-hk="${esc(o.a.k)}" tabindex="0" role="button" aria-label="${esc(o.a.bn)}: ${lab(o.t)}">${o.t.hot?`<circle class="pl" cx="${f(o.x)}" cy="${f(o.y)}" r="${f(o.r+4*u)}"/>`:''}<circle class="c" cx="${f(o.x)}" cy="${f(o.y)}" r="${f(o.r)}"/><text x="${f(o.x)}" y="${f(o.y+4.2*u)}" font-size="${f(12*u)}">${bn(o.v)}</text></g>`;L+=label(o.a.bn,o.x,o.y,o.r,(sm?10.5:13)*u,o.a)});
-    if(hs.f==='road'){const K=new Set;hClosed.forEach(c=>c.line&&c.line.forEach(q=>K.add(locate('dist',q[0],q[1]))));K.forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1]-6*u,0,(sm?11:14)*u)})}
-    if(hs.f==='nobus')GEO.dist.filter(a=>busD.has(nfc(a.bn))).forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1]-6*u,0,(sm?11.5:14)*u)});
+    if(hs.f==='road'){const K=new Set;hClosed.forEach(c=>c.line&&c.line.forEach(q=>K.add(locate('dist',q[0],q[1]))));K.forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1],0,(sm?11:14)*u)})}
+    if(hs.f==='nobus')GEO.dist.filter(a=>busD.has(nfc(a.bn))).forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1],0,(sm?11.5:14)*u)});
     g+=L;
   }else{
     const pts=rs.filter(r=>r.di.k===z).map(r=>({r,c:P([r.lon,r.lat])}));pts.forEach(o=>used.push([o.c[0]-6*u,o.c[1]-6*u,o.c[0]+6*u,o.c[1]+6*u]));
