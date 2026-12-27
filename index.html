@@ -1194,6 +1194,7 @@ const NOTSAFE='খবর না থাকা মানে এলাকা নি
 /* --- answers: {h:[html bubbles], s:[suggestions], a:[[label,action]], f:1 adds the update time} --- */
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const hello=()=>{const h=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',hour12:false})%24;return h>=4&&h<12?'শুভ সকাল':h<16&&h>=12?'শুভ দুপুর':h<18&&h>=16?'শুভ বিকেল':h>=18&&h<20?'শুভ সন্ধ্যা':'শুভ রাত্রি'};
+const helloEn=()=>({'শুভ সকাল':'Good morning','শুভ দুপুর':'Good afternoon','শুভ বিকেল':'Good afternoon','শুভ সন্ধ্যা':'Good evening','শুভ রাত্রি':'Good night'})[hello()];
 const S0=['কোথায় কোথায় বাস বন্ধ?','কোন রাস্তা বন্ধ?','আজ কোথায় ককটেল ফুটেছে?','বরিশাল কীভাবে যাব?'];
 const sg=k=>[`${dBn(k)} কীভাবে যাব?`,`${dBn(k)} জেলায় কী ঘটেছে?`,`${dBn(k)} জেলার রাস্তার খবর`];
 function aBusAll(){const b=B.news.buses,all=b.filter(x=>x.all),so=b.filter(x=>!x.all);
@@ -1286,7 +1287,7 @@ function answer(q){
     if(is('can'))return aCan();
     if(is('src'))return{f:1,h:['প্রতিটি তথ্য সংবাদমাধ্যমে প্রকাশিত খবর থেকে নেওয়া, আর উত্তরের সঙ্গে মূল খবরের লিংক থাকে। সংখ্যাগুলো ন্যূনতম হিসাব। খবর বদলালে তথ্যও বদলায়, তাই সিদ্ধান্তের আগে লিংক খুলে মিলিয়ে নিন।'],s:['সর্বশেষ খবর','সর্বশেষ আপডেট কখন?']};
     if(is('rep'))return{h:['আপনার এলাকার খবর “খবর দিন” পাতায় নাম ছাড়াই লিখতে পারেন। জরুরি হলে আগে ৯৯৯।'],a:[['খবর লিখুন','go:comments']],s:S0.slice(0,3)};
-    if(greet){const h=/সালাম|salam|slm/.test(t)?'ওয়ালাইকুম আসসালাম!':/নমস্কার|nomoskar/.test(t)?'নমস্কার!':pickOne(['হ্যালো!','হাই!','হ্যালো, '+hello()+'!']);return{h:[h+' '+pickOne(['কী জানতে চান বলুন।','কীভাবে সাহায্য করতে পারি?','বাস, রাস্তা না ঘটনার খবর, কোনটা জানতে চান?'])],s:S0}}
+    if(greet){const h=/সালাম|salam|slm/.test(t)?'ওয়ালাইকুম আসসালাম! '+hello()+'।':/নমস্কার|nomoskar/.test(t)?'নমস্কার! '+hello()+'।':isL(t.replace(/ /g,''))?(/^good/.test(t)?'':'Hello! ')+helloEn()+'!':pickOne(['হ্যালো! ','হাই! '])+hello()+'।';return{h:[h+' '+pickOne(['কী জানতে চান বলুন।','কীভাবে সাহায্য করতে পারি?','বাস, রাস্তা না ঘটনার খবর, কোনটা জানতে চান?'])],s:S0}}
     if(is('thx'))return{h:[pickOne(['আপনাকেও ধন্যবাদ। সাবধানে থাকবেন।','স্বাগতম! আর কিছু লাগলে লিখবেন।'])],s:S0.slice(0,3)};
     if(is('bye'))return{h:[pickOne(['আল্লাহ হাফেজ, ভালো থাকবেন। বিপদে ৯৯৯।','বিদায়! নিরাপদে থাকবেন।'])],s:[]};
     if(is('ok')&&tk.length<3)return{h:[pickOne(['ঠিক আছে। আর কী জানতে চান?','আচ্ছা। আর কিছু লাগলে বলুন।'])],s:S0}}
@@ -1348,7 +1349,7 @@ async function ask(q){q=q.trim();if(!q||B.busy)return;B.busy=true;try{msg('me',e
   await say(o)}finally{B.busy=false}}
 let greeted=false;
 async function openC(){W.hidden=false;fab.setAttribute('aria-expanded','true');document.body.classList.add('cb-on');$('cb-t').hidden=true;head();if(matchMedia('(min-width:701px)').matches)$('cb-q').focus();
-  if(!greeted){greeted=true;B.busy=true;try{await fresh();head();const b=B.news.buses.length,c=closed().length;await say({f:1,h:['আসসালামু আলাইকুম!','আমি এই সাইটের স্বয়ংক্রিয় খবর সহায়ক। কোথায় বাস চলছে বা বন্ধ, কীভাবে যাবেন, কোথায় কী ঘটেছে, জিজ্ঞেস করুন।',`এই মুহূর্তে <b>${bn(b)}টি জেলায় বাস</b> ও <b>${bn(c)}টি রাস্তা</b> বন্ধের খবর আছে।`],s:S0})}finally{B.busy=false}}}
+  if(!greeted){greeted=true;B.busy=true;try{await fresh();head();const b=B.news.buses.length,c=closed().length;await say({f:1,h:[`আসসালামু আলাইকুম! ${hello()}।`,'আমি এই সাইটের স্বয়ংক্রিয় খবর সহায়ক। কোথায় বাস চলছে বা বন্ধ, কীভাবে যাবেন, কোথায় কী ঘটেছে, জিজ্ঞেস করুন।',`এই মুহূর্তে <b>${bn(b)}টি জেলায় বাস</b> ও <b>${bn(c)}টি রাস্তা</b> বন্ধের খবর আছে।`],s:S0})}finally{B.busy=false}}}
 function closeC(){W.hidden=true;fab.setAttribute('aria-expanded','false');document.body.classList.remove('cb-on');fab.focus()}
 fab.addEventListener('click',()=>W.hidden?openC():closeC());$('cb-x').addEventListener('click',closeC);$('cb-t').addEventListener('click',openC);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)closeC()});
