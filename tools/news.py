@@ -8,6 +8,9 @@ items.json (every key optional):
 row:  d, s(dhaka|dist), ty(omit=cocktail | bus | clash | gun | torch), pl, en, lat, lon, n, nt?, u?(vehicle, ty=bus),
       t(HH:MM) or tb(late|dawn|morn|noon|eve|night|dark), inj?, dead?, pol?, note, src, url
 news: d, h, src, url      road: st(closed|open), nm, pt, note, src, url      bus: k, all?(1), note, src, url
+alts: [full new list] of alternative routes shown while buses are stopped: nm, kind, boat?(1), for:[district names], line:[[lon,lat]..] (reported in use),
+      line2?:[[lon,lat]..] (no clear report), stops:[[name,lon,lat]..], note, src, url, at(YYYY-MM-DDTHH:MM, or only YYYY-MM-DD when the time is unknown).
+      Keep a route only while a news report says it is in use; refresh "at"/note/src/url from a newer report, drop it if reported blocked.
 """
 import json, math, os, sys
 from datetime import datetime, timedelta, timezone
@@ -33,6 +36,7 @@ if sys.argv[1:] == ['show']:
             print(r['d'], r.get('ty') or 'cocktail', '|', r['pl'], '| n', r['n'], r.get('nt', ''), '|', r.get('t') or r.get('tb') or '', '| dead', r.get('dead', 0), 'inj', r.get('inj', 0), '|', r['src'])
     print('ROADS'); [print(' ', r['st'], r['nm'], '|', r['note'], '|', r['src']) for r in N['roads']]
     print('BUSES'); [print(' ', b['k'], '(all)' if b.get('all') else '', '|', b['note'], '|', b['src']) for b in N['buses']]
+    print('ALTS'); [print(' ', a['nm'], '| report', a['at'], '|', a['note'], '|', a['src']) for a in N.get('alts', [])]
     print('NEWS'); [print(' ', x['d'], x['h']) for x in N['news'][:15]]
     sys.exit()
 
@@ -59,10 +63,10 @@ for x in reversed(new.get('news', [])):
     if any(y['url'] == x['url'] for y in N['news']): continue
     N['news'].insert(0, {k: x[k] for k in ('d', 'h', 'src', 'url')}); done.append(x['h'])
 N['news'] = N['news'][:40]
-for k in ('roads', 'buses', 'trains'):
+for k in ('roads', 'buses', 'trains', 'alts'):
     if k in new:
         for x in new[k]: url_ok(x)
-        if new[k] != N[k]: N[k] = new[k]; done.append(k)
+        if new[k] != N.get(k): N[k] = new[k]; done.append(k)
 if err: print('NOT SAVED'); [print('-', e) for e in err]; sys.exit(1)
 if not done: print('Nothing new, file unchanged'); sys.exit()
 U.update(new.get('up', {})); D['updated'] = N['updated'] = now.strftime('%Y-%m-%dT%H:%M:00+06:00')

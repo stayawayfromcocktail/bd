@@ -218,6 +218,17 @@ button.stat::after{content:"মানচিত্রে দেখুন ›";dis
 #hsvg .n{font-family:var(--body);font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0c1a24;stroke-linejoin:round;pointer-events:none}
 #hsvg .bay{font-family:var(--display);fill:#5c7d92;text-anchor:middle;pointer-events:none}
 #hsvg .d{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}#hsvg .d.ck{fill:#c3161c}#hsvg .d.bus{fill:#ffa24a}#hsvg .d.clash,#hsvg .d.gun{fill:#8b6cf0}#hsvg .d.torch{fill:#ffd75e}
+#hsvg .ac{fill:none;stroke:#06140e;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#hsvg .al{fill:none;stroke:#3ddc84;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#hsvg .al.boat{stroke-dasharray:1 9;stroke-width:6}#hsvg .al.un{stroke-dasharray:3 8;stroke-width:4;opacity:.75}
+#hsvg .af{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 15;vector-effect:non-scaling-stroke;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){#hsvg .af{animation:haf 1.1s linear infinite}}@keyframes haf{to{stroke-dashoffset:18}}
+#hsvg .thin .ac{stroke-width:5.5}#hsvg .thin .al{stroke-width:3}#hsvg .thin .af{display:none}#hsvg .thin .al.boat{stroke-width:3.5;stroke-dasharray:1 6}
+#hsvg .fade{opacity:.22}#hsvg .ab{cursor:pointer}#hsvg .ab circle{fill:#3ddc84;stroke:#06140e;stroke-width:2;vector-effect:non-scaling-stroke}#hsvg .ab text{font-family:var(--body);font-weight:700;fill:#06140e;text-anchor:middle;pointer-events:none}
+#hsvg .sp{fill:#fff;stroke:#06140e;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}#hsvg .n.g{fill:#b9ffd6}#hsvg .n.m{fill:#ffc58a}
+.alt{font:inherit;text-align:left;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}.alt.on{border-color:#3ddc84;box-shadow:0 0 0 1px #3ddc84}
+.alt>i{font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;background:#3ddc84;color:#06140e;display:grid;place-items:center}.alt p{margin:2px 0 0;font-size:.88rem;color:var(--muted)}.alt b{line-height:1.35}
+.alt button{font:inherit;font-weight:700;font-size:.85rem;background:none;border:0;padding:4px 0 0;color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero .legend .ha{width:20px;height:5px;background:#3ddc84;border-radius:3px;vertical-align:3px}.hero .legend .hu{width:20px;height:0;border-top:4px dotted #3ddc84;border-radius:0;vertical-align:4px}
 #hback{position:absolute;left:0;top:0;background:#ffdd33;color:#1d1a19;border-color:#ffdd33}
 .hero .legend{gap:6px 14px}.hero .legend .hl{width:20px;height:0;border-top:3.5px dashed #ffdd33;border-radius:0;vertical-align:4px}
 .hero .legend .hh{background:repeating-linear-gradient(45deg,#ffa24a 0 2px,#2a4252 2px 5px)}
@@ -248,13 +259,13 @@ button.stat::after{content:"মানচিত্রে দেখুন ›";dis
     <div class="htools">
       <div class="chips scr" id="hf" role="group" aria-label="মানচিত্রে কী দেখাবে">
         <button class="chip" data-hf="all" aria-pressed="true">সব একসাথে</button>
+        <button class="chip" data-hf="nobus" aria-pressed="false">বাস বন্ধ ও বিকল্প পথ</button>
         <button class="chip" data-hf="ck" aria-pressed="false">ককটেল</button>
         <button class="chip" data-hf="bus" aria-pressed="false">যানবাহনে আগুন</button>
         <button class="chip" data-hf="cg" aria-pressed="false">সংঘর্ষ ও গোলাগুলি</button>
         <button class="chip" data-hf="torch" aria-pressed="false">মশাল মিছিল</button>
         <button class="chip" data-hf="road" aria-pressed="false">রাস্তা বন্ধ</button>
-        <button class="chip" data-hf="nobus" aria-pressed="false">বাস বন্ধ</button>
-      </div>
+              </div>
       <div class="chips" id="hd" role="group" aria-label="সময়"><button class="chip" data-hd="7" aria-pressed="true">গত ৭ দিন</button><button class="chip" data-hd="1" aria-pressed="false">গত ২৪ ঘণ্টা</button></div>
     </div>
     <div class="hmap"><svg id="hsvg" role="group" aria-label="বাংলাদেশের জেলাভিত্তিক মানচিত্র"></svg><button class="chip" id="hback" hidden>← পুরো বাংলাদেশ</button></div>
@@ -425,6 +436,7 @@ button.stat::after{content:"মানচিত্রে দেখুন ›";dis
   <section class="card" aria-label="বাস বন্ধ"><h2>কোন জেলায় বাস বন্ধ <span id="n-bc" class="sub" style="font-family:var(--body);font-size:.9rem"></span></h2>
     <div class="ncols"><div><div id="n-map"></div><div class="legend"><span><i style="background:var(--red3)"></i>সব রুট বন্ধ</span><span><i style="background:var(--fire)"></i>দূরপাল্লা বা কিছু রুট বন্ধ</span></div></div><div class="bgrid" id="n-buses"></div></div>
     <p class="note" style="margin:0">তালিকায় না থাকা মানে বাস চলছে, এমন নিশ্চয়তা নয়।</p></section>
+  <section class="card" id="alt-card" aria-label="বিকল্প পথ" hidden><h2>বিকল্প পথ</h2><div id="n-alts" style="display:flex;flex-direction:column;gap:8px"></div><p class="note" id="alt-w" style="margin:0"></p><button class="btn" onclick="showAlt()">মানচিত্রে দেখুন ›</button></section>
   <section class="card" aria-label="ট্রেন"><h2>ট্রেন</h2><div id="n-trains"></div></section>
   <div class="frow" style="justify-content:flex-start"><button class="btn" data-go="news">সর্বশেষ সংবাদ</button><button class="btn" data-go="comments">আপনার এলাকার রাস্তার খবর জানান</button></div>
   </div>
@@ -906,7 +918,9 @@ const NEWS = /*NEWS-START*/{"updated":"2026-12-27T18:11:00+06:00","roads":[{"st"
 {"d":"2026-12-26","h":"রাজশাহীতে মিছিল থেকে পরপর তিনটি ককটেল বিস্ফোরণ, আটক ১","src":"আজকের পত্রিকা","url":"https://www.ajkerpatrika.com/bangladesh/rajshahi/ajph5aepnkgia"},
 {"d":"2026-12-26","h":"জগন্নাথ বিশ্ববিদ্যালয়ের গেটে পরপর দুই ককটেল বিস্ফোরণ","src":"কালবেলা","url":"https://www.kalbela.com/dainikshiksha/campus/365370"},
 {"d":"2026-12-26","h":"মালিবাগ থেকে মগবাজার পর্যন্ত ছাত্রদলের মশাল মিছিল","src":"যুগান্তর","url":"https://www.jugantor.com/politics/1204609"},
-{"d":"2026-12-26","h":"হিলি সীমান্তে বিএনপির মশাল মিছিল","src":"ডেইলি বাংলা পোস্ট","url":"https://dailybanglapost.com/country/79796"}]}/*NEWS-END*/;
+{"d":"2026-12-26","h":"হিলি সীমান্তে বিএনপির মশাল মিছিল","src":"ডেইলি বাংলা পোস্ট","url":"https://dailybanglapost.com/country/79796"}],"alts":[{"nm":"পদ্মা সেতু–শিবচর–মাদারীপুর সড়ক","kind":"সড়ক","for":["মাদারীপুর","বরিশাল","ঝালকাঠি","পটুয়াখালী","বরগুনা","পিরোজপুর"],"line":[[90.41,23.7],[90.34,23.56],[90.265,23.47],[90.25,23.41],[90.17,23.385],[90.16,23.34],[90.2,23.17],[90.14,23.15],[90.17,23.03],[90.23,22.97],[90.36,22.7]],"stops":[["ঢাকা",90.41,23.71],["পদ্মা সেতু",90.26,23.445],["শিবচর",90.16,23.34],["মাদারীপুর",90.2,23.17],["বরিশাল",90.36,22.7]],"note":"ভাঙ্গা ও টেকেরহাট এড়িয়ে সীমিত সংখ্যক গাড়ি চলছে। ২৬ ডিসেম্বর বিকেলে শিবচরে সংঘর্ষ হয়েছিল। বরিশালের পরের জেলাগুলোর জন্য স্থানীয় যান লাগবে।","src":"ডেইলি বাংলা পোস্ট","url":"https://dailybanglapost.com/country/79901","at":"2026-12-27T11:54"},
+{"nm":"পাটুরিয়া–দৌলতদিয়া ফেরি হয়ে মাগুরা","kind":"সড়ক ও ফেরি","for":["যশোর","খুলনা","সাতক্ষীরা","নড়াইল","বাগেরহাট"],"line":[[90.41,23.71],[90.34,23.78],[90.26,23.85],[90.0,23.86],[89.8,23.79],[89.76,23.765],[89.74,23.7],[89.82,23.61],[89.7,23.54],[89.56,23.53],[89.42,23.49]],"line2":[[89.42,23.49],[89.32,23.33],[89.21,23.17]],"stops":[["ঢাকা",90.41,23.71],["পাটুরিয়া ঘাট",89.8,23.79],["দৌলতদিয়া ঘাট",89.755,23.755],["ফরিদপুর",89.82,23.61],["মাগুরা",89.42,23.49],["যশোর",89.21,23.17]],"note":"মাগুরা–ফরিদপুর কিছু লোকাল বাস চলছে, সেখান থেকে যাত্রীরা ফেরিপথে ঢাকায় যাচ্ছেন। যশোর–খুলনার দূরপাল্লার বাস এ পথেও বন্ধ; মাগুরার পর ভেঙে ভেঙে স্থানীয় যানে যেতে হবে। কুয়াশায় ফেরি বন্ধ হতে পারে।","src":"সমকাল","url":"https://samakal.com/whole-country/article/390550/%E0%A6%AE%E0%A6%BE%E0%A6%97%E0%A7%81%E0%A6%B0%E0%A6%BE-%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87-%E0%A6%AF%E0%A6%B6%E0%A7%8B%E0%A6%B0-%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%AE%E0%A7%80-%E0%A6%AC%E0%A6%BE%E0%A6%B8-%E0%A6%9A%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2-%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7","at":"2026-12-27"},
+{"nm":"ঢাকা (সদরঘাট)–বরিশাল লঞ্চ","kind":"লঞ্চ","boat":1,"for":["বরিশাল","ঝালকাঠি","বরগুনা","পটুয়াখালী","ভোলা","পিরোজপুর"],"line":[[90.41,23.7],[90.52,23.58],[90.6,23.45],[90.64,23.24],[90.6,23.02],[90.5,22.84],[90.38,22.7]],"stops":[["চাঁদপুর",90.65,23.23]],"note":"২৭ ডিসেম্বরের খবর: বরিশাল থেকে আটটি লঞ্চ ঢাকার উদ্দেশে ছেড়েছে। ভিড় বেশি হতে পারে; ছাদে উঠবেন না। অন্য জেলার লঞ্চের সময় ঘাটে জেনে নিন।","src":"বাংলাদেশ প্রতিদিন","url":"https://www.bd-pratidin.com/first-page/2026/12/27/1344029","at":"2026-12-27"}]}/*NEWS-END*/;
 const srcA=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)} ↗</a>`;
 function drawNews(){
   const u=new Date(NEWS.updated),lbl=fd(NEWS.updated.slice(0,10))+', '+t12(u),old=(Date.now()-u)/36e5;
@@ -941,7 +955,7 @@ function draw24(){
    ROADLINE: approximate lines [lon,lat] for roads that may be reported closed, matched by words in the road's name.
    A road in NEWS may also carry its own "line":[[lon,lat],...]. Closed roads without a line are named under the map. */
 const ROADLINE=[
- [/ঢাকা.বরিশাল/,[[89.98,23.38],[90.02,23.24],[90.13,23.16],[90.17,23.03],[90.23,22.97],[90.36,22.70]]],
+ [/ঢাকা.বরিশাল/,[[89.98,23.38],[90.02,23.24],[90.13,23.16]]],
  [/ঢাকা.খুলনা/,[[89.98,23.38],[89.87,23.31],[89.70,23.21],[89.79,23.02],[89.72,22.93],[89.71,22.78],[89.55,22.82]]],
  [/গোপালগঞ্জ.পিরোজপুর|পিরোজপুর.গোপালগঞ্জ/,[[89.82,23.00],[89.89,22.89],[89.96,22.74],[89.97,22.58]]],
  [/গোপালগঞ্জ.টেকেরহাট/,[[89.82,23.00],[89.90,23.09],[89.98,23.16],[90.02,23.24]]],
@@ -957,12 +971,20 @@ const ROADLINE=[
  [/ঢাকা.আরিচা/,[[90.34,23.78],[90.26,23.85],[90.00,23.86],[89.79,23.84]]],
  [/চট্টগ্রাম.কক্সবাজার/,[[91.84,22.33],[92.03,22.21],[92.10,21.98],[92.08,21.77],[91.98,21.44]]]
 ];
-const hs={f:'all',days:7,k:null,vb:null,an:0},hsv=$('hsvg'),HW=1040,HH=PRJ.dist.H+44,HVB=[-20,-16,HW,HH];
+const hs={f:'all',days:7,k:null,sel:null,ai:null,vb:null,an:0},hsv=$('hsvg'),HW=1040,HH=PRJ.dist.H+44,HVB=[-20,-16,HW,HH];
 hsv.setAttribute('viewBox',HVB.join(' '));hsv.style.aspectRatio=HW+'/'+Math.round(HH);
 const nfc=x=>x.normalize('NFC'),busD=new Map(NEWS.buses.map(b=>[nfc(b.k),b])),dashRe=/[–—-]/g;
 const hClosed=NEWS.roads.filter(r=>r.st==='closed').map(r=>{const nm=nfc(r.nm).replace(dashRe,'-'),m=ROADLINE.find(x=>new RegExp(nfc(x[0].source)).test(nm));return{r,line:r.line||(m&&m[1])}});
 GEO.th.forEach(a=>{a.hd=a.p.map(p=>'M'+p.map(q=>PRJ.dist.P(q).join(',')).join('L')+'Z').join('')});
 function hRows(){return DATA.rows.filter(r=>{const t=(upd-new Date(r.d+'T23:59:59+06:00'))/864e5;return (hs.days===1?in24(r):t<8)&&(hs.f==='all'||(hs.f==='cg'?cg(r):r.ty===hs.f))})}
+/* Alternative routes: NEWS.alts. line = reported in use, line2 = stretch without a clear report, at = time of the report. Older than 24 h is drawn as unconfirmed. */
+const hAlts=(NEWS.alts||[]).filter(a=>a.for.some(k=>busD.has(nfc(k)))).map((a,i)=>({...a,i,no:bn(i+1),old:(Date.now()-new Date((a.at.length>10?a.at:a.at+'T12:00')+':00+06:00'))/36e5>24}));
+const altFor=k=>hAlts.filter(a=>a.for.some(x=>nfc(x)===nfc(k)));
+const altHtml=(a,on,pick)=>`<div class="alt${on?' on':''}"><i>${a.no}</i><div><b>${esc(a.nm)}</b><p>${esc(a.kind)} · ${esc(a.for.join(', '))}</p>${a.old?'<p><b style="color:var(--fire)">২৪ ঘণ্টার বেশি পুরোনো খবর, আগে যাচাই করুন।</b></p>':''}<p>${esc(a.note)}</p><p>সূত্র: ${srcA(a)} <span class="upd">আপডেট: ${upTxt(a.at)}</span></p>${pick?`<button data-ha="${a.i}">${on?'সব পথ দেখান':'শুধু এই পথ দেখান'}</button>`:''}</div></div>`;
+const ALTWARN='রেখা আনুমানিক। পরিস্থিতি দ্রুত বদলায়, রওনার আগে ঘাট বা বাস কাউন্টারে জেনে নিন।';
+const hLit=()=>hs.sel?altFor(hs.sel).map(a=>a.i):hs.ai!=null?[hs.ai]:hAlts.map(a=>a.i);
+function hTarget(){if(hs.k)return hBox(hs.k);if(hs.f!=='nobus')return HVB;
+  const A=PRJ.dist.P([88.88,24.02]),B=PRJ.dist.P([91.02,21.75]),h=Math.max(B[1]-A[1],(B[0]-A[0])*HH/HW),w=h*HW/HH;return[(A[0]+B[0]-w)/2,A[1],w,h]}
 const hShort=p=>{let t='';for(const w of p.split(/[,:(]/)[0].trim().split(' ')){if(t&&(t+' '+w).length>24)break;t+=(t?' ':'')+w}return t};
 const hAtt=()=>hs.f!=='road'&&hs.f!=='nobus';
 function hTot(rs){const m=new Map();rs.forEach(r=>{const t=m.get(r.di.k)||{n:0,tor:0,rows:[],hot:false};t.n+=r.w;t.tor+=r.n-r.w;t.rows.push(r);if(in24(r))t.hot=true;m.set(r.di.k,t)});return m}
@@ -973,13 +995,15 @@ function hBox(k){ // view box for one district; Dhaka zooms to the city
 function hDraw(){
   const vb=hs.vb||HVB,cw=hsv.clientWidth,ch=hsv.clientHeight;if(!cw)return;
   const u=Math.max(vb[2]/cw,vb[3]/ch),P=PRJ.dist.P,rs=hAtt()?hRows():[],tot=hTot(rs),z=hs.k,all=hs.f==='all';
-  const bus=all||hs.f==='nobus',road=all||hs.f==='road',f=x=>(+x).toFixed(2);
-  let g=`<defs><pattern id="hhat" width="${f(6*u)}" height="${f(6*u)}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${f(1.6*u)}" height="${f(6*u)}" fill="#ffa24a" opacity="${all?.6:1}"/></pattern></defs>`;
+  const bus=all||hs.f==='nobus',road=all||hs.f==='road'||hs.f==='nobus',f=x=>(+x).toFixed(2);
+  let g=`<defs><pattern id="hhat" width="${f(6*u)}" height="${f(6*u)}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${f(1.6*u)}" height="${f(6*u)}" fill="#ffa24a" opacity="${all?.6:.5}"/></pattern></defs>`;
   if(!z)g+=`<g transform="translate(0,14)">${GEO.dist.map(a=>`<path class="shd" d="${a.d}"/>`).join('')}</g><text class="bay" x="330" y="${f(PRJ.dist.H-70)}" font-size="${f(15*u)}">বঙ্গোপসাগর</text>`;
   GEO.dist.forEach(a=>{const t=tot.get(a.k),b=bus&&busD.has(nfc(a.bn));
-    g+=`<path class="l${t?' l'+lvl(t.n):''}${z&&z!==a.k?' off':''}${z===a.k?' on':''}" d="${a.d}" data-hk="${esc(a.k)}"/>`;if(b)g+=`<path class="hat" d="${a.d}"/>`});
+    g+=`<path class="l${t?' l'+lvl(t.n):''}${z&&z!==a.k?' off':''}${z===a.k||(hs.f==='nobus'&&hs.sel===a.bn)?' on':''}" d="${a.d}" data-hk="${esc(a.k)}"/>`;if(b)g+=`<path class="hat" d="${a.d}"/>`});
   if(z==='Dhaka'){const tt=totals(rs,'th');GEO.th.forEach(a=>{const t=tt.get(a.k);g+=`<path class="l${t?' l'+lvl(t.n):''}" style="cursor:default" d="${a.hd}"/>`})}
   if(road)hClosed.forEach((c,i)=>{if(!c.line)return;const d='M'+c.line.map(q=>P(q).join(',')).join('L');g+=`<path class="rc" d="${d}"/><path class="rl" d="${d}"/><path class="rh" d="${d}" data-hr="${i}"><title>${esc(c.r.nm)}: বন্ধ</title></path>`});
+  let post='';if(bus&&!z&&hAlts.length){const lit=hLit(),rg=hs.f==='nobus',D=l=>'M'+l.map(q=>P(q).join(',')).join('L');hAlts.forEach(a=>{const c=lit.includes(a.i)?'':' class="fade"';
+    g+=`<g${c}><g${rg?'':' class="thin"'}>${a.line2?`<path class="al un" d="${D(a.line2)}"/>`:''}<path class="ac" d="${D(a.line)}"/><path class="al${a.boat?' boat':''}${a.old?' un':''}" d="${D(a.line)}"/>${a.boat||a.old?'':`<path class="af" d="${D(a.line)}"/>`}</g></g>`})}
   const I0=P([88,21]),I1=P([89,22]),used=[],hit=b=>used.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
   const label=(txt,x,y,r,fs,own)=>{const w=[...txt.normalize('NFC')].length*fs*.27+4*u,h=fs*.62;
     for(const[cx,cy]of !r?[[x,y],[x,y+h],[x,y-h]]:[[x,y+r+h],[x,y-r-h],[x+r*.8,y+r+h],[x-r*.8,y+r+h],[x+r*.8,y-r-h],[x-r*.8,y-r-h],[x+r+w+u,y],[x-r-w-u,y]]){const b=[cx-w,cy-h,cx+w,cy+h];
@@ -991,8 +1015,13 @@ function hDraw(){
     B.forEach(o=>used.push([o.x-o.r,o.y-o.r,o.x+o.r,o.y+o.r]));
     let L='';B.forEach(o=>{g+=`<g class="bb${o.t.n?'':' t'}" data-hk="${esc(o.a.k)}" tabindex="0" role="button" aria-label="${esc(o.a.bn)}: ${lab(o.t)}">${o.t.hot?`<circle class="pl" cx="${f(o.x)}" cy="${f(o.y)}" r="${f(o.r+4*u)}"/>`:''}<circle class="c" cx="${f(o.x)}" cy="${f(o.y)}" r="${f(o.r)}"/><text x="${f(o.x)}" y="${f(o.y+4.2*u)}" font-size="${f(12*u)}">${bn(o.v)}</text></g>`;L+=label(o.a.bn,o.x,o.y,o.r,(sm?10.5:13)*u,o.a)});
     if(hs.f==='road'){const K=new Set;hClosed.forEach(c=>c.line&&c.line.forEach(q=>K.add(locate('dist',q[0],q[1]))));K.forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1],0,(sm?11:14)*u)})}
-    if(hs.f==='nobus')GEO.dist.filter(a=>busD.has(nfc(a.bn))).forEach(a=>{L+=label(a.bn,a.lc[0],a.lc[1],0,(sm?11.5:14)*u)});
-    g+=L;
+    if(hs.f==='nobus'){const lit=hLit(),seen=new Set;
+      hAlts.forEach(a=>{if(!lit.includes(a.i))return;const m=P(a.badge||a.line[a.boat?3:a.i?3:5]),r=11*u;used.push([m[0]-r,m[1]-r,m[0]+r,m[1]+r]);a.stops.forEach(t=>{const c=P([t[1],t[2]]);used.push([c[0]-4*u,c[1]-4*u,c[0]+4*u,c[1]+4*u])})});
+      hAlts.forEach(a=>{if(!lit.includes(a.i))return;const m=P(a.badge||a.line[a.boat?3:a.i?3:5]);
+        a.stops.forEach(t=>{if(seen.has(t[0]))return;seen.add(t[0]);const c=P([t[1],t[2]]);g+=`<circle class="sp" cx="${f(c[0])}" cy="${f(c[1])}" r="${f(4*u)}"/>`;L+=label(t[0],c[0],c[1],6*u,(sm?11.5:14)*u).replace('class="n"','class="n g"')});
+        post+=`<g class="ab" data-ha="${a.i}" role="button" aria-label="${esc(a.nm)}"><circle cx="${f(m[0])}" cy="${f(m[1])}" r="${f(11*u)}"/><text x="${f(m[0])}" y="${f(m[1]+4.8*u)}" font-size="${f(14*u)}">${a.no}</text></g>`});
+      GEO.dist.filter(a=>busD.has(nfc(a.bn))).forEach(a=>{if(hAlts.some(x=>lit.includes(x.i)&&x.stops.some(t=>nfc(t[0])===nfc(a.bn))))return;L+=label(a.bn,a.lc[0],a.lc[1],0,(sm?10.5:13)*u).replace('class="n"','class="n m"')})}
+    g+=L+post;
   }else{
     const pts=rs.filter(r=>r.di.k===z).map(r=>({r,c:P([r.lon,r.lat])}));pts.forEach(o=>used.push([o.c[0]-6*u,o.c[1]-6*u,o.c[0]+6*u,o.c[1]+6*u]));
     used.push([vb[0],vb[1],vb[0]+125*u,vb[1]+42*u]);let L='';
@@ -1000,35 +1029,43 @@ function hDraw(){
       g+=cg(r)?`<path class="d ${r.ty}" d="M${f(c[0])},${f(c[1]-q)}l${f(q)},${f(q*1.8)}h${f(-2*q)}Z"/>`:r.ty==='bus'?`<path class="d bus" d="M${f(c[0])},${f(c[1]-q)}l${f(q)},${f(q)}l${f(-q)},${f(q)}l${f(-q)},${f(-q)}Z"/>`:`<circle class="d ${r.ty}" cx="${f(c[0])}" cy="${f(c[1])}" r="${f(q*.9)}"/>`;
       L+=label(hShort(r.pl),c[0],c[1],7*u,11.5*u)});g+=L;
   }
-  hsv.innerHTML=g;$('hback').hidden=!z}
+  hsv.innerHTML=g;$('hback').hidden=!z&&hs.f!=='nobus'}
 const hNo=()=>hClosed.filter(c=>!c.line).map(c=>c.r.nm);
 function hInfo(road){
   const el=$('hinfo'),rs=hAtt()?hRows():[],tot=hTot(rs),z=hs.k;let h='';
   const dot=(c,t,x='')=>`<span><i style="background:${c};${x}"></i>${t}</span>`,ro='border-radius:50%;width:10px;height:10px';
   $('hleg').innerHTML=(z?dot('#c3161c','ককটেল',ro)+dot('#ffa24a','যানবাহনে আগুন','transform:rotate(45deg);width:10px;height:10px')+dot('#8b6cf0','সংঘর্ষ ও গোলাগুলি','clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;width:12px;height:11px')+dot('#ffd75e','মশাল মিছিল',ro)
     :hAtt()?dot('#fff','সংখ্যা: অন্তত কতটি',ro)+dot('#8a3a3a','১টি')+dot('#bd3a35','২–৪টি')+dot('#e8392f','৫ বা বেশি')+(hs.f==='all'||hs.f==='torch'?dot('#ffd75e','শুধু মশাল মিছিল',ro):''):'')
-    +(!z&&hAtt()||z?'<span><i class="hp"></i>গত ২৪ ঘণ্টায় ঘটেছে</span>':'')+(hs.f==='all'||hs.f==='road'?'<span><i class="hl"></i>বন্ধ রাস্তা (আনুমানিক রেখা)</span>':'')+(hs.f==='all'||hs.f==='nobus'?'<span><i class="hh"></i>বাস বন্ধ</span>':'');
+    +(!z&&hAtt()||z?'<span><i class="hp"></i>গত ২৪ ঘণ্টায় ঘটেছে</span>':'')+(hs.f==='all'||!hAtt()?'<span><i class="hl"></i>বন্ধ রাস্তা (আনুমানিক রেখা)</span>':'')+(hs.f==='all'||hs.f==='nobus'?'<span><i class="hh"></i>বাস বন্ধ</span>'+(!z&&hAlts.length?'<span><i class="ha"></i>বিকল্প সড়ক</span><span><i class="hu"></i>লঞ্চ বা অনিশ্চিত অংশ</span>':''):'');
   if(road!=null){const r=hClosed[road].r;h=`<h2>${esc(r.nm)}: বন্ধ</h2><div><p style="margin:0">${esc(r.pt)}</p>${r.note?`<p class="sub">${esc(r.note)}</p>`:''}<p class="sub">সূত্র: ${srcA(r)} ${upHtml(r)}</p></div><button class="btn" data-go="road">সব বন্ধ রাস্তা ও বাস ›</button>`}
   else if(z){const a=GEO.dist.find(a=>a.k===z),t=tot.get(z),b=busD.get(nfc(a.bn));
-    h=`<h2>${esc(a.bn)}${t?': '+lab(t):''}</h2>`+(b?`<p class="sub" style="margin:0"><b style="color:var(--fire)">বাস বন্ধ:</b> ${esc(b.note)}</p>`:'');
+    h=`<h2>${esc(a.bn)}${t?': '+lab(t):''}</h2>`+(b?`<p class="sub" style="margin:0"><b style="color:var(--fire)">বাস বন্ধ:</b> ${esc(b.note)}</p>${altFor(a.bn).length?`<button class="btn" style="border-color:#3ddc84;color:#3ddc84" data-hsel="${esc(a.bn)}">বিকল্প পথ দেখুন ›</button>`:''}`:'');
     if(t){const o=t.rows.slice().sort((x,y)=>at(y)-at(x));h+=`<div class="inc">${o.slice(0,4).map(rowHtml).join('')}</div>${o.length>4?`<button class="btn" data-hall="${esc(z)}">সব ${bn(o.length)}টি জায়গা দেখুন ›</button>`:''}`}
     else if(hAtt())h+='<p class="sub" style="margin:0">এই সময়ে এখানে এ ধরনের ঘটনার খবর পাওয়া যায়নি। এর মানে এলাকা নিরাপদ, এমন নিশ্চয়তা নয়।</p>'}
   else if(hs.f==='road'){const no=hNo();h=`<h2>${bn(hClosed.length)}টি রাস্তা বন্ধের খবর</h2><p class="sub" style="margin:0">হলুদ রেখায় চাপ দিন।${no.length?' মানচিত্রে আঁকা নেই: '+esc(no.join(', '))+'।':''}</p><button class="btn" data-go="road">সব বন্ধ রাস্তা ও বাস ›</button>`}
-  else if(hs.f==='nobus')h=`<h2>${bn(NEWS.buses.length)}টি জেলায় বাস বন্ধের খবর</h2><p class="sub" style="margin:0">জেলায় চাপ দিলে বিস্তারিত দেখাবে।</p><button class="btn" data-go="road">সব বন্ধ রাস্তা ও বাস ›</button>`;
+  else if(hs.f==='nobus'){const lit=hLit(),b=hs.sel&&busD.get(nfc(hs.sel)),L=hs.sel?altFor(hs.sel):hAlts;
+    h=hs.sel?`<h2>${esc(hs.sel)}: ${b?'বাস বন্ধ':'বাস বন্ধের খবর নেই'}</h2>${b?`<p class="sub" style="margin:0">${esc(b.note)}</p>`:''}`:`<h2>${bn(NEWS.buses.length)}টি জেলায় বাস বন্ধ, বিকল্প পথ ${bn(hAlts.length)}টি</h2><p class="sub" style="margin:0">নিজের জেলায় চাপ দিলে শুধু তার পথ দেখাবে।</p>`;
+    h+=L.length?L.map(a=>altHtml(a,!hs.sel&&hs.ai===a.i,!hs.sel)).join('')+`<p class="sub" style="margin:0">${ALTWARN}</p>`:b||!hs.sel?'<p class="sub" style="margin:0">চলাচলের উপযোগী কোনো বিকল্প পথের খবর পাওয়া যায়নি।</p>':'';
+    if(hs.sel)h+='<button class="btn" data-hsel="">সব বিকল্প পথ দেখুন ›</button>'}
   else{const T=[...tot].map(([k,t])=>({a:GEO.dist.find(a=>a.k===k),v:t.n||t.tor,t})).sort((x,y)=>y.v-x.v).slice(0,6);
     h=T.length?`<h2>কোথায় বেশি ঘটনা</h2><p class="sub" style="margin:0">যেকোনো জেলায় চাপ দিলে কাছে গিয়ে সব ঘটনা দেখাবে।</p><div class="htop">${T.map(o=>`<button data-hk="${esc(o.a.k)}"><span>${esc(o.a.bn)}</span><b>${bn(o.v)}টি</b></button>`).join('')}</div>`:'<h2>এই সময়ে এ ধরনের ঘটনার খবর নেই</h2>'}
   el.innerHTML=h}
-function hGo(k){const to=k?hBox(k):HVB,from=hs.vb||HVB;hs.k=k;cancelAnimationFrame(hs.an);hInfo();
+function hGo(k){const from=hs.vb||HVB;hs.k=k;const to=hTarget();cancelAnimationFrame(hs.an);hInfo();
   const end=()=>{hs.vb=to;hsv.setAttribute('viewBox',to.map(x=>x.toFixed(2)).join(' '));hDraw()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return end();
   const t0=performance.now();(function step(t){const p=Math.min(1,Math.max(0,(t-t0)/420)),e=1-(1-p)**3;if(p>=1)return end();hsv.setAttribute('viewBox',from.map((v,i)=>(v+(to[i]-v)*e).toFixed(2)).join(' '));hs.an=requestAnimationFrame(step)})(t0)}
-function hPick(e){const r=e.target.closest('[data-hr]');if(r)return hInfo(+r.dataset.hr);const p=e.target.closest('[data-hk]');if(p)hGo(hs.k===p.dataset.hk&&p.closest('svg')?null:p.dataset.hk)}
+function hSet(f){hs.f=f;hs.sel=null;hs.ai=null;document.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hf===f));$('hd').style.display=hAtt()?'':'none'}
+function hPick(e){const n=e.target.closest('[data-ha]');if(n){hs.sel=null;hs.ai=hs.ai===+n.dataset.ha?null:+n.dataset.ha;hDraw();return hInfo()}
+  if(hs.f==='nobus'&&!e.target.closest('[data-hr]')){const p=e.target.closest('[data-hk]');if(!p)return;const d=GEO.dist.find(a=>a.k===p.dataset.hk).bn;hs.ai=null;hs.sel=hs.sel===d?null:d;hDraw();return hInfo()}
+  const r=e.target.closest('[data-hr]');if(r)return hInfo(+r.dataset.hr);const p=e.target.closest('[data-hk]');if(p)hGo(hs.k===p.dataset.hk&&p.closest('svg')?null:p.dataset.hk)}
 hsv.addEventListener('click',hPick);
 hsv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.bb')){e.preventDefault();hPick(e);$('hback').focus()}});
 $('hinfo').addEventListener('click',e=>{const a=e.target.closest('[data-hall]');if(a){st.type='all';st.scope='all';st.q='';$('q').value='';st.days=hs.days;syncChips();return focusArea('dist:'+a.dataset.hall)}
-  if(e.target.closest('[data-hk]')){hPick(e);hsv.scrollIntoView({block:'nearest',behavior:'smooth'})}});
-$('hback').addEventListener('click',()=>hGo(null));
-$('hf').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(!b)return;hs.f=b.dataset.hf;document.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('hd').style.visibility=hAtt()?'':'hidden';hDraw();hInfo()});
+  const v=e.target.closest('[data-hsel]');if(v){const d=v.dataset.hsel;if(hs.f!=='nobus')hSet('nobus');hs.ai=null;hs.sel=d||null;hGo(null);return hsv.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(e.target.closest('[data-hk],[data-ha]')){hPick(e);hsv.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+$('hback').addEventListener('click',()=>{if(hs.f==='nobus')hSet('all');hGo(null)});
+$('hf').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(!b)return;const f=b.dataset.hf,mv=f==='nobus'||hs.f==='nobus';hSet(f);if(f==='nobus')hs.k=null;if(mv)hGo(hs.k);else{hDraw();hInfo()}});
+function showAlt(){go('home');hSet('nobus');hGo(null)}
 $('hd').addEventListener('click',e=>{const b=e.target.closest('[data-hd]');if(!b)return;hs.days=+b.dataset.hd;document.querySelectorAll('[data-hd]').forEach(x=>x.setAttribute('aria-pressed',x===b));hDraw();hInfo()});
 let hw=0;new ResizeObserver(()=>{if(hsv.clientWidth&&hsv.clientWidth!==hw){hw=hsv.clientWidth;hDraw()}}).observe(hsv);
 
@@ -1056,6 +1093,7 @@ render();
 draw24();
 drawNews();
 $('h-upd').textContent=$('upd').textContent;hInfo();
+if(hAlts.length){$('alt-card').hidden=false;$('n-alts').innerHTML=hAlts.map(a=>altHtml(a)).join('');$('alt-w').textContent=ALTWARN}
 initSocial();
 route();
 </script>
